@@ -1,0 +1,13 @@
+name: My First DevOps Pipeline
+on: [push] # Trigger this every time you push code
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest # GitHub spins up a fresh Linux server
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4 # Copies your code onto the server
+
+      - name: Run my script
+        run: bash test.sh # Executes your script
+
